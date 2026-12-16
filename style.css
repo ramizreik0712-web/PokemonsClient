@@ -38,3 +38,14 @@ button:hover {
 .card h2 {
     text-transform: capitalize;
 }
+
+#pokemonList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    margin: 20px 0;
+}

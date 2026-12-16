@@ -2,6 +2,7 @@ const searchInput = document.getElementById("searchInput");
 const searchBtn = document.getElementById("searchBtn");
 const message = document.getElementById("message");
 const pokemonList = document.getElementById("pokemonList");
+let pokemons = [];
 
 searchBtn.addEventListener("click", searchPokemon);
 
@@ -27,35 +28,61 @@ function searchPokemon() {
         })
         .then(data => {
 
-            console.log(data);
+            const pokemon = {
+                id: data.id,
+                name: data.name,
+                image: data.sprites.front_default,
+                height: data.height / 10,
+                weight: data.weight / 10,
+                type: data.types[0].type.name
+            };
+
+            // בדיקה האם הפוקימון כבר קיים
+            const exists = pokemons.some(p => p.id === pokemon.id);
+
+            if (exists) {
+                message.textContent = "Pokemon already exists";
+                return;
+            }
+
+            // הוספה למערך רק אם הפוקימון לא קיים
+            pokemons.push(pokemon);
+
+            console.log(pokemons);
 
             message.textContent = "";
 
-            displayPokemon(data);
+            displayPokemons();
         })
         .catch(error => {
             message.textContent = error.message;
         });
 
-    function displayPokemon(pokemon) {
+    function displayPokemons() {
 
-        pokemonList.innerHTML = `
-        <div class="card">
+        pokemonList.innerHTML = "";
 
-            <h2>${pokemon.name}</h2>
+        pokemons.forEach(pokemon => {
 
-            <img src="${pokemon.sprites.front_default}"
-                 alt="${pokemon.name}">
+            pokemonList.innerHTML += `
+            <div class="card">
 
-            <p>ID: ${pokemon.id}</p>
+                <h2>${pokemon.name}</h2>
 
-            <p>Height: ${pokemon.height / 10} m</p>
+                <img src="${pokemon.image}"
+                     alt="${pokemon.name}">
 
-            <p>Weight: ${pokemon.weight / 10} kg</p>
+                <p>ID: ${pokemon.id}</p>
 
-            <p>Type: ${pokemon.types[0].type.name}</p>
+                <p>Height: ${pokemon.height} m</p>
 
-        </div>
-    `;
+                <p>Weight: ${pokemon.weight} kg</p>
+
+                <p>Type: ${pokemon.type}</p>
+
+            </div>
+        `;
+        });
     }
+
 }
