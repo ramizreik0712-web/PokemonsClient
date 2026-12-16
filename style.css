@@ -21,3 +21,20 @@ button {
 button:hover {
     background-color: darkblue;
 }
+
+.card {
+    background-color: white;
+    width: 220px;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px #cccccc;
+}
+
+.card img {
+    width: 120px;
+}
+
+.card h2 {
+    text-transform: capitalize;
+}
