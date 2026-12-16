@@ -82,6 +82,9 @@ function displayPokemons() {
                 <p>Weight: ${pokemon.weight} kg</p>
 
                 <p>Type: ${pokemon.type}</p>
+                <button onclick="removePokemon(${pokemon.id})">
+    Remove
+</button>
 
             </div>
         `;
@@ -105,6 +108,15 @@ function loadPokemons() {
 
         pokemons = JSON.parse(json);
     }
+}
+
+function removePokemon(id) {
+
+    pokemons = pokemons.filter(pokemon => pokemon.id !== id);
+
+    savePokemons();
+
+    displayPokemons();
 }
 
 loadPokemons();
