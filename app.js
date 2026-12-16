@@ -47,6 +47,7 @@ function searchPokemon() {
 
             // הוספה למערך רק אם הפוקימון לא קיים
             pokemons.push(pokemon);
+            savePokemons();
 
             console.log(pokemons);
 
@@ -58,13 +59,15 @@ function searchPokemon() {
             message.textContent = error.message;
         });
 
-    function displayPokemons() {
+} // סיום searchPokemon
 
-        pokemonList.innerHTML = "";
+function displayPokemons() {
 
-        pokemons.forEach(pokemon => {
+    pokemonList.innerHTML = "";
 
-            pokemonList.innerHTML += `
+    pokemons.forEach(pokemon => {
+
+        pokemonList.innerHTML += `
             <div class="card">
 
                 <h2>${pokemon.name}</h2>
@@ -82,7 +85,28 @@ function searchPokemon() {
 
             </div>
         `;
-        });
-    }
-
+    });
 }
+
+
+
+function savePokemons() {
+
+    const json = JSON.stringify(pokemons);
+
+    localStorage.setItem("pokemons", json);
+}
+
+function loadPokemons() {
+
+    const json = localStorage.getItem("pokemons");
+
+    if (json !== null) {
+
+        pokemons = JSON.parse(json);
+    }
+}
+
+loadPokemons();
+
+displayPokemons();
