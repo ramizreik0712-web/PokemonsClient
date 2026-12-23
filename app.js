@@ -51,6 +51,17 @@ function searchPokemon() {
 
             console.log(pokemons);
 
+            //step 7
+            if (pokemon.type === "water") {
+                console.log("%cWATER", "color: blue");
+            }
+            else if (pokemon.type === "fire") {
+                console.log("%cFIRE", "color: orange");
+            }
+            else {
+                console.log(pokemon.type);
+            }
+
             message.textContent = "";
 
             displayPokemons();
